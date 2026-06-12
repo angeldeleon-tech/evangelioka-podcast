@@ -1,0 +1,7 @@
+{
+  "name": "noti-kas",
+  "version": "1.0.0",
+  "description": "Noticiero diario en automático (script + audio + RSS): nacional, tecnología, deportes, espectáculos, tips, clima, frase y dato curioso.",
+  "type": "module",
+  "private": true
+}

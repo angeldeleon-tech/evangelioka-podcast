@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Noti-KAS · Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+ :root{--bg:#0a0e14;--surface:#121822;--surface2:#1a2330;--border:#222d3d;--accent:#3da9fc;--accent2:#ff5470;--ok:#2ecc71;--warn:#ffd166;--text:#e7eef7;--muted:#8a98ab}
+ *{box-sizing:border-box;margin:0;padding:0}
+ body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.5}
+ .wrap{max-width:760px;margin:0 auto;padding:1rem 1rem 5rem}
+ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.5rem;margin:-1rem -1rem 0;padding:calc(.7rem + env(safe-area-inset-top)) 1rem .7rem;background:rgba(10,14,20,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+ .logo{font-family:'Space Grotesk';font-weight:700;font-size:1.1rem}.logo b{color:var(--accent)}
+ .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent2);box-shadow:0 0 10px var(--accent2)}
+ nav{display:flex;gap:.3rem;margin-top:.8rem;flex-wrap:wrap}
+ .tab{flex:1;min-width:80px;text-align:center;padding:.55rem .4rem;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--muted);font-weight:600;font-size:.82rem;cursor:pointer}
+ .tab.active{color:var(--text);border-color:var(--accent);background:var(--surface2)}
+ .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-top:1rem}
+ h2{font-family:'Space Grotesk';font-size:1rem;margin-bottom:.2rem}
+ .muted{color:var(--muted);font-size:.85rem}
+ label.ck{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .6rem;border:1px solid var(--border);border-radius:999px;margin:.2rem .25rem 0 0;cursor:pointer;font-size:.82rem;background:var(--surface2)}
+ label.ck input{accent-color:var(--accent)}
+ label.ck.tr{border-color:rgba(255,209,102,.35)}
+ .grp-title{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:.8rem 0 .2rem}
+ input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:.5rem .6rem;font:inherit;margin-top:.25rem}
+ textarea{min-height:60px;resize:vertical}
+ .btn{display:inline-block;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:.55rem .9rem;border-radius:9px;font-weight:600;font-size:.85rem;cursor:pointer}
+ .btn:hover{border-color:var(--accent)}
+ .btn.primary{background:var(--accent);border-color:var(--accent);color:#04121f}
+ .btn.danger{border-color:var(--accent2);color:var(--accent2)}
+ .btn.ok{border-color:var(--ok);color:var(--ok)}
+ .btns{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+ .badge{display:inline-block;padding:.12rem .5rem;border-radius:999px;font-size:.72rem;font-weight:600;border:1px solid var(--border)}
+ .b-review{color:var(--warn);border-color:rgba(255,209,102,.4)}
+ .b-published{color:var(--ok);border-color:rgba(46,204,113,.4)}
+ .b-held{color:var(--accent2);border-color:rgba(255,84,112,.4)}
+ .day{padding:.7rem 0;border-bottom:1px solid var(--border)}
+ .day:last-child{border-bottom:none}
+ .day .h{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+ .chips{margin-top:.3rem}
+ .chip{display:inline-block;font-size:.74rem;color:var(--muted);background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:.1rem .5rem;margin:.15rem .2rem 0 0}
+ .n-edit{border-top:1px solid var(--border);margin-top:.7rem;padding-top:.7rem}
+ .lbl{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:.6rem;display:block}
+ .toast{position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);background:var(--surface2);border:1px solid var(--accent);color:var(--text);padding:.6rem 1rem;border-radius:10px;font-size:.85rem;opacity:0;transition:opacity .25s;z-index:50}
+ .toast.show{opacity:1}
+ #gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:100}
+ #gate .box{width:min(90vw,320px);text-align:center}
+ .countdown{font-family:'Space Grotesk';color:var(--warn);font-weight:700}
+ .src{color:var(--muted);font-size:.76rem;margin-top:.2rem}
+</style></head>
+<body>
+<div id="gate"><div class="box card">
+  <div class="logo" style="font-size:1.4rem">Noti<b>-KAS</b></div>
+  <p class="muted" style="margin:.5rem 0 1rem">Panel de control</p>
+  <input id="pin" type="password" inputmode="numeric" placeholder="PIN" autocomplete="off">
+  <div class="btns" style="justify-content:center"><button class="btn primary" onclick="login()">Entrar</button></div>
+  <p id="gerr" class="muted" style="color:var(--accent2);margin-top:.6rem"></p>
+</div></div>
+
+<div class="wrap" id="app" style="display:none">
+  <header><span class="dot"></span><div class="logo">Noti<b>-KAS</b></div><span class="muted" style="margin-left:auto">Panel</span></header>
+  <nav>
+    <div class="tab active" data-t="hoy" onclick="tab('hoy')">📋 Hoy</div>
+    <div class="tab" data-t="config" onclick="tab('config')">⚙️ Rubros</div>
+    <div class="tab" data-t="cal" onclick="tab('cal')">📅 Calendario</div>
+    <div class="tab" data-t="hist" onclick="tab('hist')">🗂️ Histórico</div>
+  </nav>
+  <div id="view"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PINKEY='notikas_pin'; let PIN=localStorage.getItem(PINKEY)||''; let STATE=null; let CURTAB='hoy';
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+async function api(method, qs='', body=null){
+  const r=await fetch('/api/admin'+qs,{method,headers:{'x-admin-pin':PIN,'Content-Type':'application/json'},body:body?JSON.stringify(body):null});
+  if(r.status===401){localStorage.removeItem(PINKEY);location.reload();return;}
+  return r.json();
+}
+async function login(){
+  PIN=document.getElementById('pin').value.trim();
+  const s=await api('GET','?days=14');
+  if(s&&s.ok){localStorage.setItem(PINKEY,PIN);document.getElementById('gate').style.display='none';document.getElementById('app').style.display='block';STATE=s;render();}
+  else document.getElementById('gerr').textContent='PIN inválido';
+}
+async function refresh(){STATE=await api('GET','?days=14');render();}
+function tab(t){CURTAB=t;document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('active',e.dataset.t===t));render();}
+function render(){if(!STATE)return;const v=document.getElementById('view');v.innerHTML=({hoy:renderHoy,config:renderConfig,cal:renderCal,hist:renderHist}[CURTAB])();if(CURTAB==='hoy')startCountdown();}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function badge(st){return st?`<span class="badge b-${st}">${({review:'En revisión',published:'Publicado',held:'En pausa'}[st]||st)}</span>`:'';}
+
+// ── HOY (revisión/edición) ──────────────────────────────────────────────────
+function renderHoy(){
+  const t=STATE.today;
+  if(!t)return `<div class="card"><h2>Hoy</h2><p class="muted">Aún no hay borrador de hoy. Se arma automáticamente ~3:00 a.m., o puedes generarlo ahora.</p><div class="btns"><button class="btn primary" onclick="regenerate()">Generar borrador de hoy</button></div></div>`;
+  const c=t.content||{}; const cats=(t.categories||[]).map(id=>chip(id)).join('');
+  const noticias=(c.noticias||[]).map((n,i)=>`
+    <div class="n-edit">
+      <span class="lbl">${esc(n.categoria||'')} ${n.tipo==='tip'?'· (tip)':''}</span>
+      <input data-n="${i}" data-f="titulo" value="${esc(n.titulo||'')}">
+      <textarea data-n="${i}" data-f="resumen">${esc(n.resumen||'')}</textarea>
+      ${Array.isArray(n.fuentes)&&n.fuentes.length?`<div class="src">Fuentes: ${esc(n.fuentes.join(', '))}</div>`:''}
+    </div>`).join('');
+  return `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>Borrador de hoy</h2>${badge(t.status)}</div>
+    <p class="muted">${esc(STATE.today.date_label||'')} · ${t.edited?'editado a mano':'generado'}</p>
+    <div class="chips">${cats}</div>
+    ${t.status==='review'&&t.review_until?`<p class="muted" style="margin-top:.5rem">Se publica automáticamente en <span class="countdown" id="cd" data-until="${esc(t.review_until)}">…</span> si no lo pausas.</p>`:''}
+    <span class="lbl">Titular</span><input id="f_titular" value="${esc(c.titular||'')}">
+    ${noticias}
+    <span class="lbl">Tip de tecnología</span><textarea id="f_tiptec">${esc(c.tip_tecnologia||'')}</textarea>
+    <span class="lbl">Tip de salud</span><textarea id="f_tipsal">${esc(c.tip_salud||'')}</textarea>
+    <span class="lbl">Clima</span><input id="f_clima" value="${esc(c.clima||'')}">
+    <span class="lbl">Frase</span><input id="f_frase" value="${esc(c.frase?.texto||'')}">
+    <input id="f_fraseaut" placeholder="Autor" value="${esc(c.frase?.autor||'')}">
+    <span class="lbl">Dato curioso</span><textarea id="f_dato">${esc(c.dato_curioso||'')}</textarea>
+    <span class="lbl">Reflexión de cierre</span><textarea id="f_refl">${esc(c.reflexion||'')}</textarea>
+    <div class="btns">
+      <button class="btn primary" onclick="saveDraft()">💾 Guardar cambios</button>
+      <button class="btn ok" onclick="publishNow()">▶️ Publicar ahora</button>
+      ${t.status==='held'?`<button class="btn" onclick="setStatus('review')">Reanudar</button>`:`<button class="btn danger" onclick="setStatus('held')">⏸️ Pausar publicación</button>`}
+      <button class="btn" onclick="regenerate()">🔄 Regenerar</button>
+    </div>
+  </div>`;
+}
+function collectContent(){
+  const base=JSON.parse(JSON.stringify(STATE.today.content||{}));
+  base.titular=val('f_titular');
+  document.querySelectorAll('[data-n]').forEach(el=>{const i=+el.dataset.n,f=el.dataset.f;base.noticias[i][f]=el.value;});
+  base.tip_tecnologia=val('f_tiptec');base.tip_salud=val('f_tipsal');base.clima=val('f_clima');
+  base.frase={texto:val('f_frase'),autor:val('f_fraseaut')};base.dato_curioso=val('f_dato');base.reflexion=val('f_refl');
+  return base;
+}
+function val(id){const e=document.getElementById(id);return e?e.value:'';}
+async function saveDraft(){const c=collectContent();const r=await api('POST','',{action:'save_draft',iso:STATE.today.scheduled_date,content:c});if(r&&r.ok){toast('Guardado');await refresh();}}
+async function setStatus(s){const r=await api('POST','',{action:'set_status',iso:STATE.today.scheduled_date,status:s});if(r&&r.ok){toast(s==='held'?'Publicación en pausa':'Reanudado');await refresh();}}
+async function publishNow(){if(!confirm('¿Publicar el episodio de hoy ahora (genera el audio)?'))return;toast('Generando audio…');const r=await api('POST','',{action:'publish_now',iso:STATE.today.scheduled_date});if(r&&r.ok&&!r.error){toast('Publicado: Ep. '+(r.episode_num||''));await refresh();}else toast('Error: '+(r&&(r.error||r.reason)||'?'));}
+async function regenerate(iso){toast('Investigando y armando…');const r=await api('POST','',{action:'regenerate',iso:iso||(STATE.today&&STATE.today.scheduled_date)});if(r&&r.ok){toast('Borrador listo');await refresh();}else toast('Error: '+(r&&r.error||'?'));}
+function startCountdown(){const el=document.getElementById('cd');if(!el)return;const until=new Date(el.dataset.until).getTime();
+  clearInterval(window._cd);window._cd=setInterval(()=>{const diff=until-Date.now();if(diff<=0){el.textContent='ya (en la próxima corrida)';clearInterval(window._cd);return;}const m=Math.floor(diff/60000),h=Math.floor(m/60);el.textContent=(h>0?h+'h ':'')+(m%60)+'m';},1000);}
+
+// ── CONFIG (rubros por día) ─────────────────────────────────────────────────
+function chip(id){const c=(STATE.catalog||[]).find(x=>x.id===id);return `<span class="chip">${esc(c?c.label:id)}</span>`;}
+function catChecks(selected){
+  const core=STATE.catalog.filter(c=>c.core),tr=STATE.catalog.filter(c=>c.trending);
+  const row=(arr,cls)=>arr.map(c=>`<label class="ck ${cls}"><input type="checkbox" value="${c.id}" ${selected.includes(c.id)?'checked':''}>${esc(c.label)}</label>`).join('');
+  return `<div class="grp-title">Principales</div>${row(core,'')}<div class="grp-title">Tendencia (sugeridos)</div>${row(tr,'tr')}`;
+}
+function renderConfig(){
+  const w=STATE.weekly;
+  const days=STATE.weekdays.map((name,i)=>`
+    <details class="card" ${i===new Date().getDay()?'open':''}>
+      <summary style="cursor:pointer;font-weight:600">${name} <span class="muted">(${(w[i]||w[String(i)]||[]).length} rubros)</span></summary>
+      <div data-day="${i}" style="margin-top:.5rem">${catChecks(w[i]||w[String(i)]||[])}</div>
+      <div class="btns"><button class="btn" onclick="copyDay(${i})">Copiar a todos los días</button></div>
+    </details>`).join('');
+  return `<div class="card"><h2>Rubros por día</h2><p class="muted">Elige qué categorías se buscan cada día. Lo "Tendencia" son sugerencias de temas que suelen ser virales. Recomendado: 4-6 rubros por día.</p></div>${days}
+    <div class="card"><div class="btns"><button class="btn primary" onclick="saveWeekly()">💾 Guardar configuración</button></div></div>`;
+}
+function readWeekly(){const out={};document.querySelectorAll('[data-day]').forEach(d=>{out[d.dataset.day]=[...d.querySelectorAll('input:checked')].map(i=>i.value);});return out;}
+function copyDay(i){const src=[...document.querySelector(`[data-day="${i}"]`).querySelectorAll('input:checked')].map(x=>x.value);
+  document.querySelectorAll('[data-day]').forEach(d=>{d.querySelectorAll('input').forEach(inp=>inp.checked=src.includes(inp.value));});toast('Copiado a todos los días');}
+async function saveWeekly(){const r=await api('POST','',{action:'save_weekly',weekly:readWeekly()});if(r&&r.ok){toast('Configuración guardada');await refresh();tab('config');}}
+
+// ── CALENDARIO ──────────────────────────────────────────────────────────────
+function renderCal(){
+  const rows=STATE.calendar.map(d=>`
+    <div class="day">
+      <div class="h"><div><b>${d.weekdayName}</b> <span class="muted">${esc(d.label)}</span> ${d.hasOverride?'<span class="chip">override</span>':''} ${badge(d.status)} ${d.episode_num?`<span class="muted">Ep.${d.episode_num}</span>`:''}</div>
+        <button class="btn" onclick="editDay('${d.iso}')">Ajustar</button></div>
+      <div class="chips">${d.categoryLabels.map(l=>`<span class="chip">${esc(l)}</span>`).join('')}</div>
+      <div id="ed_${d.iso}"></div>
+    </div>`).join('');
+  return `<div class="card"><h2>Calendario</h2><p class="muted">Rubros que se buscarán cada día (de la plantilla semanal, salvo que pongas un "override" para una fecha).</p>${rows}</div>`;
+}
+function editDay(iso){
+  const d=STATE.calendar.find(x=>x.iso===iso);const box=document.getElementById('ed_'+iso);
+  if(box.innerHTML){box.innerHTML='';return;}
+  box.innerHTML=`<div class="n-edit"><div data-dayov="${iso}">${catChecks(d.categories)}</div>
+    <div class="btns"><button class="btn primary" onclick="saveOverride('${iso}')">Guardar para este día</button>
+    ${d.hasOverride?`<button class="btn danger" onclick="clearOverride('${iso}')">Quitar override</button>`:''}
+    <button class="btn" onclick="regenerate('${iso}')">Regenerar este día</button></div></div>`;
+}
+async function saveOverride(iso){const cats=[...document.querySelector(`[data-dayov="${iso}"]`).querySelectorAll('input:checked')].map(i=>i.value);
+  const r=await api('POST','',{action:'save_override',iso,categories:cats});if(r&&r.ok){toast('Día actualizado');await refresh();tab('cal');}}
+async function clearOverride(iso){const r=await api('POST','',{action:'clear_override',iso});if(r&&r.ok){toast('Override quitado');await refresh();tab('cal');}}
+
+// ── HISTÓRICO ───────────────────────────────────────────────────────────────
+function renderHist(){
+  if(!STATE.history.length)return `<div class="card"><h2>Histórico</h2><p class="muted">Aún no hay días registrados.</p></div>`;
+  const rows=STATE.history.map(h=>`<div class="day"><div class="h"><div><b>${esc(h.iso)}</b> ${badge(h.status)} ${h.edited?'<span class="chip">editado</span>':''} ${h.episode_num?`<span class="muted">Ep.${h.episode_num}</span>`:''}</div></div>
+    <div class="chips">${h.categories.map(l=>`<span class="chip">${esc(l)}</span>`).join('')}</div></div>`).join('');
+  return `<div class="card"><h2>Histórico</h2><p class="muted">Lo que se construyó cada día y con qué rubros.</p>${rows}</div>`;
+}
+
+if(PIN){login();}
+</script>
+</body></html>
