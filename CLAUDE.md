@@ -1,5 +1,15 @@
 # EvangelioKA Podcast — Guía para Claude
 
+## ⚠️ Angel trabaja 100% desde el iPhone — nada de consola/terminal
+
+Angel desarrolla estos proyectos **exclusivamente desde el iPhone**. **No** le
+pidas correr comandos, `curl`, DevTools de Safari, ni editar `localStorage` a
+mano: no le es fácil desde el teléfono. Toda configuración (claves API, tokens,
+ajustes) debe hacerse **desde la UI de la app, a puros toques** — si hace falta,
+agrega un campo en Ajustes/Config. Para paneles externos (Google Cloud, Vercel,
+Supabase, etc.) dale **ligas directas ya pre-llenadas** y hazle el trabajo pesado
+tú (buscar IDs, armar las URLs). Idioma: **español (México)**.
+
 Repo del podcast de **Evangelio del Líder / EvangelioKA** (app hermana en el repo
 `evangelioKA`). Idioma de trabajo: **español**.
 
